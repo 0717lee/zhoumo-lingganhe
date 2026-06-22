@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周末灵感盒 · 周末计划工作台</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- 顶部品牌栏 -->
+  <header class="topbar">
+    <div class="topbar-brand">周末灵感盒</div>
+    <div class="topbar-sub">周末计划工作台</div>
+  </header>
+
+  <!-- 主体双栏 -->
+  <main class="workspace">
+
+    <!-- 左侧：条件选择面板 -->
+    <aside class="panel panel-input">
+      <div class="panel-head">
+        <h2 class="panel-title">条件</h2>
+      </div>
+
+      <form class="plan-form" id="planForm" onsubmit="return false">
+
+        <div class="form-group">
+          <label class="form-label" for="cityInput">城市</label>
+          <input type="text" class="form-input" id="cityInput" placeholder="如：成都、杭州、广州" value="成都" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">心情</span>
+          <div class="tag-group" data-group="mood">
+            <button type="button" class="tag-option selected" data-value="relax">想放松</button>
+            <button type="button" class="tag-option" data-value="lively">想热闹</button>
+            <button type="button" class="tag-option" data-value="photo">想拍照</button>
+            <button type="button" class="tag-option" data-value="budget">想省钱</button>
+            <button type="button" class="tag-add" data-group="mood">+ 自定义</button>
+          </div>
+          <div class="tag-inline" data-group="mood" hidden>
+            <input type="text" class="tag-inline-input" placeholder="补充一个自定义心情…" maxlength="20" autocomplete="off">
+            <div class="tag-inline-actions">
+              <button type="button" class="tag-inline-cancel">取消</button>
+              <button type="button" class="tag-inline-confirm">确认</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">人数</span>
+          <div class="tag-group" data-group="people">
+            <button type="button" class="tag-option selected" data-value="solo">一个人</button>
+            <button type="button" class="tag-option" data-value="couple">两个人</button>
+            <button type="button" class="tag-option" data-value="friends">朋友小队</button>
+            <button type="button" class="tag-option" data-value="family">亲子家庭</button>
+            <button type="button" class="tag-add" data-group="people">+ 自定义</button>
+          </div>
+          <div class="tag-inline" data-group="people" hidden>
+            <input type="text" class="tag-inline-input" placeholder="补充一个自定义人数…" maxlength="20" autocomplete="off">
+            <div class="tag-inline-actions">
+              <button type="button" class="tag-inline-cancel">取消</button>
+              <button type="button" class="tag-inline-confirm">确认</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">预算</span>
+          <div class="tag-group" data-group="budget">
+            <button type="button" class="tag-option" data-value="low">低预算</button>
+            <button type="button" class="tag-option selected" data-value="mid">适中</button>
+            <button type="button" class="tag-option" data-value="high">好好玩一次</button>
+            <button type="button" class="tag-add" data-group="budget">+ 自定义</button>
+          </div>
+          <div class="tag-inline" data-group="budget" hidden>
+            <input type="text" class="tag-inline-input" placeholder="补充一个自定义预算…" maxlength="20" autocomplete="off">
+            <div class="tag-inline-actions">
+              <button type="button" class="tag-inline-cancel">取消</button>
+              <button type="button" class="tag-inline-confirm">确认</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">时间</span>
+          <div class="tag-group" data-group="time">
+            <button type="button" class="tag-option" data-value="half">半天</button>
+            <button type="button" class="tag-option selected" data-value="full">一天</button>
+            <button type="button" class="tag-option" data-value="night">夜间</button>
+            <button type="button" class="tag-add" data-group="time">+ 自定义</button>
+          </div>
+          <div class="tag-inline" data-group="time" hidden>
+            <input type="text" class="tag-inline-input" placeholder="补充一个自定义时间…" maxlength="20" autocomplete="off">
+            <div class="tag-inline-actions">
+              <button type="button" class="tag-inline-cancel">取消</button>
+              <button type="button" class="tag-inline-confirm">确认</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="extraInput">额外偏好</label>
+          <textarea class="form-textarea" id="extraInput" rows="3" placeholder="如：带宠物、避开人多、要室内、想看夕阳…" maxlength="100"></textarea>
+          <div class="textarea-foot">
+            <span class="textarea-hint">选填，会一并交给 AI 参考</span>
+            <span class="textarea-count" id="extraCount">0/100</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="generateBtn">
+          <span id="btnText">生成周末方案</span>
+        </button>
+
+      </form>
+    </aside>
+
+    <!-- 右侧：结果预览面板 -->
+    <section class="panel panel-result">
+      <div class="panel-head">
+        <h2 class="panel-title">方案</h2>
+        <div class="panel-actions" id="panelActions">
+          <button type="button" class="btn-ghost" id="copyBtn">复制方案</button>
+          <button type="button" class="btn-ghost" id="regenerateBtn">换一个</button>
+        </div>
+      </div>
+
+      <div class="result-stage" id="resultStage">
+        <!-- 空状态 / 骨架屏 / 错误 / 结果 由 JS 动态填充 -->
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

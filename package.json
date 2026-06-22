@@ -1,0 +1,14 @@
+{
+  "name": "zhoumo-lingganhe",
+  "version": "1.0.0",
+  "description": "周末灵感盒 — AI 周末娱乐计划助手（生活娱乐赛道参赛作品）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["周末", "娱乐", "AI", "生活娱乐赛道"],
+  "license": "MIT"
+}
