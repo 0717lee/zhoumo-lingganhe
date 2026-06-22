@@ -1,0 +1,19 @@
+# Render Blueprint — 周末灵感盒
+# 在 Render 网站点击 "New +" → "Blueprint"，选择本仓库即可一键创建服务配置
+# DASHSCOPE_API_KEY 需要在 Render 后台手动填入（标记为 sync: false）
+
+services:
+  - type: web
+    name: zhoumo-lingganhe
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: DASHSCOPE_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://dashscope.aliyuncs.com/compatible-mode/v1
+      - key: OPENAI_MODEL
+        value: qwen-plus
